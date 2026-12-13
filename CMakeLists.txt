@@ -102,6 +102,13 @@ target_include_directories(sol2 ${sol2-system-include}
 	INTERFACE
 	$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 	$<INSTALL_INTERFACE:include>)
+if (MSVC)
+	# Functions declared as extern "C" can "throw" in that they can call longjmp,
+	# which uses the same stack unwinding as C++ exceptions. Today MSVC doesn't 
+	# aggressively optimize this, but clang-cl/LLVM does.
+	target_compile_options(sol2 INTERFACE
+		$<BUILD_INTERFACE:$<$<COMPILE_LANGUAGE:CXX>:/EHc->>)
+endif()
 
 set (sol2_headers
 	abort.hpp

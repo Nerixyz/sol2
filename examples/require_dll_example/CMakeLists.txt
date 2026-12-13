@@ -52,7 +52,7 @@ function(make_require_from_dll_example target_lib example_lib_name_suffix)
 	
 	if (MSVC)
 		target_compile_options(${example_lib_name}
-			PRIVATE /std:c++latest /EHsc "$<$<CONFIG:Debug>:/MDd>"
+			PRIVATE /std:c++latest /EHs "$<$<CONFIG:Debug>:/MDd>"
 			"$<$<CONFIG:Release>:/MD>"
 			"$<$<CONFIG:RelWithDebInfo>:/MD>"
 			"$<$<CONFIG:MinSizeRel>:/MD>")
@@ -89,7 +89,7 @@ function(make_require_from_dll_example target_lib example_lib_name_suffix)
 
 	if (MSVC)
 		target_compile_options(${example_name}
-			PRIVATE /std:c++latest /EHsc "$<$<CONFIG:Debug>:/MDd>"
+			PRIVATE /std:c++latest /EHs "$<$<CONFIG:Debug>:/MDd>"
 			"$<$<CONFIG:Release>:/MD>"
 			"$<$<CONFIG:RelWithDebInfo>:/MD>"
 			"$<$<CONFIG:MinSizeRel>:/MD>")

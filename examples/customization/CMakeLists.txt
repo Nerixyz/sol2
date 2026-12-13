@@ -33,7 +33,7 @@ function (MAKE_CUSTOMIZATION_EXAMPLE example_suffix target_sol)
 
 	if (MSVC)
 		target_compile_options(${customization_example_name}
-			PRIVATE /std:c++latest /EHsc "$<$<CONFIG:Debug>:/MDd>"
+			PRIVATE /std:c++latest /EHs "$<$<CONFIG:Debug>:/MDd>"
 			"$<$<CONFIG:Release>:/MD>"
 			"$<$<CONFIG:RelWithDebInfo>:/MD>"
 			"$<$<CONFIG:MinSizeRel>:/MD>")
