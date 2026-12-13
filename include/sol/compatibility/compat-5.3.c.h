@@ -479,7 +479,7 @@ COMPAT53_API int lua_load(lua_State* L, const char* data, size_t size, const cha
 	}
 	else {
 		// FIXME: avoid allocating intermediate std::string (requires changes to Luau)
-		std::string bytecode = Luau::compile(std::string(data, size), { }, { }, nullptr);
+		std::string bytecode = Luau::compile(std::string(data, size), { }, { });
 		ret = luau_load(L, source, bytecode.c_str(), bytecode.size(), 0);
 	}
 
