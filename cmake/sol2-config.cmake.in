@@ -24,6 +24,14 @@
 
 include("${CMAKE_CURRENT_LIST_DIR}/sol2-targets.cmake")
 
+# Functions declared as extern "C" can "throw" in that they can call longjmp,
+# which uses the same stack unwinding as C++ exceptions. Today MSVC doesn't 
+# aggressively optimize this, but clang-cl/LLVM does.
+if (MSVC AND TARGET sol2::sol2)
+    target_compile_options(sol2::sol2 INTERFACE
+        $<$<COMPILE_LANGUAGE:CXX>:/EHc->)
+endif()
+
 if (TARGET sol2)
     get_target_property(SOL2_INCLUDE_DIRS
         sol2 INTERFACE_INCLUDE_DIRECTORIES)

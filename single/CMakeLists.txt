@@ -47,6 +47,13 @@ set_target_properties(sol2_single
 	PROPERTIES
 	EXPORT_NAME sol2::sol2::single
 	INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_BINARY_DIR}/include")
+# Functions declared as extern "C" can "throw" in that they can call longjmp,
+# which uses the same stack unwinding as C++ exceptions. Today MSVC doesn't 
+# aggressively optimize this, but clang-cl/LLVM does.
+if (MSVC)
+	target_compile_options(sol2_single INTERFACE
+		$<BUILD_INTERFACE:$<$<COMPILE_LANGUAGE:CXX>:/EHc->>)
+endif()
 add_dependencies(sol2_single sol2_single_header_generator)
 
 if(SOL2_ENABLE_INSTALL)
