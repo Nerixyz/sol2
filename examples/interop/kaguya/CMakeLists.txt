@@ -35,7 +35,7 @@ function (make_kaguya_interop_example target_library example_suffix)
 	
 	if (MSVC)
 		target_compile_options(${example_name}
-			PRIVATE /W1 /std:c++latest /EHsc "$<$<CONFIG:Debug>:/MDd>"
+			PRIVATE /W1 /std:c++latest /EHs "$<$<CONFIG:Debug>:/MDd>"
 			"$<$<CONFIG:Release>:/MD>"
 			"$<$<CONFIG:RelWithDebInfo>:/MD>"
 			"$<$<CONFIG:MinSizeRel>:/MD>")
