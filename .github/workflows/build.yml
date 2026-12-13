@@ -73,14 +73,14 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup C++ Compiler
-        uses: alandefreitas/cpp-actions/setup-cpp@master
+        uses: nerixyz/cpp-actions/setup-cpp@fix/gcc16
         id: setup-cpp
         with:
           compiler: ${{ matrix.compiler }}
           version: ${{ matrix.version }}
 
       - name: Install packages
-        uses: alandefreitas/cpp-actions/package-install@master
+        uses: nerixyz/cpp-actions/package-install@fix/gcc16
         id: package-install
         with:
           apt-get: ${{ matrix.install }}
