@@ -8,6 +8,7 @@ on:
 
 env:
   CTEST_OUTPUT_ON_FAILURE: 1
+  ACTIONS_STEP_DEBUG: "true"
 
 concurrency:
   group: build-${{ github.ref }}
